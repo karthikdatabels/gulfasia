@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/brochureData';
 
 const NAV_LINKS = [
-  { label: 'About', href: '#about' },
+  { label: 'Company', href: '#about' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Products', href: '#products' },
   { label: 'Specifications', href: '#specifications' },
@@ -16,6 +16,17 @@ interface NavbarProps {
 
 export function Navbar({ onRequestQuote }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [logoFailed, setLogoFailed] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 32);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const handleLinkClick = () => {
     setMobileOpen(false);
@@ -27,24 +38,48 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-sm no-print">
-      <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-8 px-6 py-3.5 lg:px-8">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-200 no-print ${
+        scrolled || mobileOpen
+          ? 'border-[#D6E0EE] bg-white shadow-xs'
+          : 'border-[#D6E0EE] bg-white'
+      }`}
+    >
+      {/* Subtle royal blue & gold top brand accent line */}
+      <div
+        aria-hidden="true"
+        className="h-[3px] w-full bg-gradient-to-r from-[#0A3D7A] via-[#0F5BB5] to-[#D4930A]"
+      />
+
+      <div className="mx-auto flex h-[76px] max-w-[1360px] items-center justify-between gap-8 px-6 lg:px-10">
         <a
           href="#top"
-          className="font-display text-lg font-bold tracking-tight text-[#13343E] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9D4B41]"
+          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4930A]"
+          aria-label={COMPANY_INFO.displayName}
         >
-          {COMPANY_INFO.shortName}
+          {!logoFailed ? (
+            <img
+              src={COMPANY_INFO.logoPath}
+              alt="GATE Gulf Asia Trading & Engineering logo"
+              onError={() => setLogoFailed(true)}
+              className="h-12 w-auto object-contain sm:h-14"
+            />
+          ) : (
+            <span className="font-display text-lg font-bold tracking-tight text-[#0A3D7A] whitespace-nowrap">
+              {COMPANY_INFO.shortName}
+            </span>
+          )}
         </a>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600"
+          className="hidden lg:flex items-center gap-8 text-[14px] font-semibold"
         >
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap shrink-0 py-1 transition-colors duration-150 hover:text-[#13343E] hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9D4B41]"
+              className="whitespace-nowrap shrink-0 py-1 text-[#2C4563] transition-colors duration-150 hover:text-[#0A3D7A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4930A]"
             >
               {link.label}
             </a>
@@ -55,7 +90,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
           <button
             type="button"
             onClick={handleQuoteClick}
-            className="hidden sm:inline-flex items-center justify-center rounded-md bg-[#9D4B41] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#843D34] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9D4B41]"
+            className="hidden sm:inline-flex h-10 items-center justify-center rounded-sm bg-[#F0B429] px-5 text-[13px] font-bold tracking-wide text-[#062B5A] transition-colors duration-150 hover:bg-[#DDA015] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3D7A]"
           >
             Request Quote
           </button>
@@ -65,7 +100,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 text-[#13343E] md:hidden cursor-pointer hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-[#9D4B41]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#CBD7E6] text-[#0A3D7A] hover:bg-[#EBF2FB] lg:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4930A]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -73,14 +108,14 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-slate-200 bg-white px-6 py-4 md:hidden">
+        <div className="border-t border-[#D6E0EE] bg-white px-6 py-5 lg:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={handleLinkClick}
-                className="flex min-h-[44px] items-center rounded-md px-2 text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-[#13343E]"
+                className="flex min-h-[44px] items-center border-b border-slate-100 px-1 text-sm font-semibold text-[#2C4563] hover:text-[#0A3D7A]"
               >
                 {link.label}
               </a>
@@ -88,7 +123,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
             <button
               type="button"
               onClick={handleQuoteClick}
-              className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-md bg-[#9D4B41] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#843D34] cursor-pointer"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-sm bg-[#F0B429] px-4 py-2.5 text-sm font-bold text-[#062B5A] hover:bg-[#DDA015] cursor-pointer"
             >
               Request Quote
             </button>

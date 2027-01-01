@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download, Printer } from 'lucide-react';
+import labInspectionImg from '../assets/images/mineral_quality_inspection_1798681961151.jpg';
 import {
   ORE_POWDER_SPECS,
   POWDER_SUPPLY_RESULTS,
@@ -11,6 +12,7 @@ type GradeFilter = 'all' | '4.20' | '4.10';
 export function TechnicalSpecsSection() {
   const [activeTab, setActiveTab] = useState<SpecTab>('ore-powder');
   const [gradeFilter, setGradeFilter] = useState<GradeFilter>('all');
+  const [labImgFailed, setLabImgFailed] = useState(false);
 
   const handleDownloadCsv = () => {
     let csvContent = '';
@@ -64,85 +66,105 @@ export function TechnicalSpecsSection() {
   return (
     <section
       id="specifications"
-      className="border-t border-slate-200 bg-[#F7F8F9] py-16 lg:py-24"
+      className="border-t border-[#D6E0EE] bg-[#F4F7FC] py-20 lg:py-28"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div>
-            <p className="text-xs font-semibold tracking-wide text-[#9D4B41]">
-              Laboratory &amp; Quality Assurance
+      <div className="mx-auto max-w-[1360px] px-6 lg:px-10">
+        {/* Top QA narrative paired with testing laboratory visual */}
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="text-xs font-bold tracking-[0.1em] text-[#B07600] uppercase">
+              Quality Assurance &amp; Laboratory Testing
             </p>
             <h2
-              className="mt-2 font-display text-2xl font-bold tracking-tight text-[#0F242C] sm:text-3xl"
+              className="mt-2 font-display text-3xl font-bold tracking-tight text-[#0A3D7A] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
               API Spec 13A Technical Data Sheets
             </h2>
-            <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-slate-600">
-              Verified chemical and physical parameters for both 4.20 SG Min. and 4.10 SG Min. supply grades, including typical laboratory results for pulverized Barite Powder.
+            <p className="mt-4 max-w-[62ch] text-sm leading-relaxed text-[#425872] sm:text-[15px]">
+              Guaranteed chemical purity, density, heavy metal limits, and particle size controls for both 4.20 SG Min. and 4.10 SG Min. grades. Export the current view directly to CSV or print a clean specification sheet.
             </p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3 no-print">
+              <button
+                type="button"
+                onClick={handleDownloadCsv}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#CBD7E6] bg-white px-4 py-2 text-xs font-semibold text-[#0A3D7A] transition-colors hover:border-[#0A3D7A] hover:bg-[#EBF2FB] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Export CSV</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => window.print()}
+                className="inline-flex min-h-[42px] items-center gap-2 rounded-sm border border-[#CBD7E6] bg-white px-4 py-2 text-xs font-semibold text-[#0A3D7A] transition-colors hover:border-[#0A3D7A] hover:bg-[#EBF2FB] whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Print Datasheet</span>
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 no-print">
-            <button
-              type="button"
-              onClick={handleDownloadCsv}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#13343E] transition-colors hover:border-[#13343E] hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Download CSV</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-[#13343E] transition-colors hover:border-[#13343E] hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Print Sheet</span>
-            </button>
+          <div className="lg:col-span-5 no-print">
+            {!labImgFailed && (
+              <figure className="overflow-hidden rounded-sm border border-[#D6E0EE] bg-white">
+                <div className="aspect-[16/10] w-full overflow-hidden">
+                  <img
+                    src={labInspectionImg}
+                    alt="Mineral analytical testing laboratory measuring density and ore composition"
+                    referrerPolicy="no-referrer"
+                    onError={() => setLabImgFailed(true)}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <figcaption className="border-t border-[#D6E0EE] bg-white px-4 py-2.5 text-xs font-medium text-[#425872]">
+                  Pre-shipment density, moisture &amp; particle size verification
+                </figcaption>
+              </figure>
+            )}
           </div>
         </div>
 
-        {/* Interactive Sheet & Grade Controls */}
-        <div className="mt-8 flex flex-col justify-between gap-4 border-b border-slate-200 pb-4 sm:flex-row sm:items-center no-print">
+        {/* Controls Bar */}
+        <div className="mt-12 flex flex-col justify-between gap-4 border-b border-[#C6D5E8] pb-4 lg:flex-row lg:items-center no-print">
           <div
             role="tablist"
             aria-label="Specification Sheet Selector"
-            className="inline-flex rounded-lg border border-slate-200 bg-white p-1"
+            className="flex flex-wrap gap-1.5"
           >
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'ore-powder'}
               onClick={() => setActiveTab('ore-powder')}
-              className={`rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`rounded-sm px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'ore-powder'
-                  ? 'bg-[#13343E] text-white'
-                  : 'text-slate-600 hover:text-[#0F242C]'
+                  ? 'bg-[#0A3D7A] text-white'
+                  : 'border border-[#D6E0EE] bg-white text-[#2C4563] hover:text-[#0A3D7A]'
               }`}
             >
-              Barite Ore / Powder Spec (11 Params)
+              Barite Ore / Powder Spec (11 Parameters)
             </button>
             <button
               type="button"
               role="tab"
               aria-selected={activeTab === 'powder-results'}
               onClick={() => setActiveTab('powder-results')}
-              className={`rounded-md px-4 py-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+              className={`rounded-sm px-4 py-2.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'powder-results'
-                  ? 'bg-[#13343E] text-white'
-                  : 'text-slate-600 hover:text-[#0F242C]'
+                  ? 'bg-[#0A3D7A] text-white'
+                  : 'border border-[#D6E0EE] bg-white text-[#2C4563] hover:text-[#0A3D7A]'
               }`}
             >
-              Barite Powder Typical Supply Results
+              Powder Typical Supply Results
             </button>
           </div>
 
           <div
             role="group"
             aria-label="Filter by Specific Gravity Grade"
-            className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1"
+            className="inline-flex items-center gap-1 rounded-sm border border-[#D6E0EE] bg-white p-1"
           >
             {(
               [
@@ -155,10 +177,10 @@ export function TechnicalSpecsSection() {
                 key={g.id}
                 type="button"
                 onClick={() => setGradeFilter(g.id)}
-                className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`rounded-sm px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   gradeFilter === g.id
-                    ? 'bg-[#9D4B41] text-white'
-                    : 'text-slate-600 hover:text-[#0F242C]'
+                    ? 'bg-[#F0B429] text-[#062B5A]'
+                    : 'text-[#425872] hover:text-[#0A3D7A]'
                 }`}
               >
                 {g.label}
@@ -167,16 +189,17 @@ export function TechnicalSpecsSection() {
           </div>
         </div>
 
-        {/* Data Table Container */}
-        <div className="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white">
-          <div className="border-b border-slate-200 bg-[#F2F5F7] px-5 py-3.5 flex flex-wrap items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-[#0F242C]">
+        {/* Data Table */}
+        <div className="mt-6 overflow-hidden rounded-sm border border-[#D6E0EE] bg-white shadow-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D6E0EE] bg-[#EBF2FB] px-5 py-3.5">
+            <h3 className="font-display text-sm font-semibold text-[#0E2440]">
               {activeTab === 'ore-powder'
                 ? 'Technical Data Sheet — Barite Ore / Powder'
                 : 'Product Data Sheet — Barite Powder (Typical Results of Supply)'}
             </h3>
-            <span className="font-mono text-xs text-slate-600">
-              API SPEC 13A · {gradeFilter === 'all' ? '4.20 & 4.10 SG' : `${gradeFilter} SG MIN.`}
+            <span className="font-mono text-xs font-semibold text-[#0A3D7A] tabular-nums">
+              API SPEC 13A ·{' '}
+              {gradeFilter === 'all' ? '4.20 & 4.10 SG' : `${gradeFilter} SG MIN.`}
             </span>
           </div>
 
@@ -184,44 +207,46 @@ export function TechnicalSpecsSection() {
             {activeTab === 'ore-powder' ? (
               <table className="w-full min-w-[640px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-[#13343E] text-white">
-                    <th className="w-14 px-4 py-3 font-mono text-xs font-semibold">No.</th>
-                    <th className="px-4 py-3 text-xs font-semibold">Property</th>
-                    <th className="px-4 py-3 text-xs font-semibold">Unit</th>
+                  <tr className="border-b-[2px] border-[#D4930A] bg-[#0A3D7A] text-white">
+                    <th className="w-16 px-5 py-3.5 font-mono text-xs font-semibold">
+                      No.
+                    </th>
+                    <th className="px-5 py-3.5 text-xs font-semibold">Property</th>
+                    <th className="px-5 py-3.5 text-xs font-semibold">Unit</th>
                     {gradeFilter !== '4.10' && (
-                      <th className="px-4 py-3 text-right font-mono text-xs font-semibold">
+                      <th className="px-5 py-3.5 text-right font-mono text-xs font-semibold">
                         4.20 SG Min. Requirement
                       </th>
                     )}
                     {gradeFilter !== '4.20' && (
-                      <th className="px-4 py-3 text-right font-mono text-xs font-semibold">
+                      <th className="px-5 py-3.5 text-right font-mono text-xs font-semibold">
                         4.10 SG Min. Requirement
                       </th>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#E6EEF6]">
                   {ORE_POWDER_SPECS.map((row, idx) => (
                     <tr
                       key={row.no}
-                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFB]'}
+                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFE]'}
                     >
-                      <td className="px-4 py-3 font-mono text-xs text-slate-500 tabular-nums">
+                      <td className="px-5 py-3.5 font-mono text-xs text-[#5B728E] tabular-nums">
                         {String(row.no).padStart(2, '0')}
                       </td>
-                      <td className="px-4 py-3 font-medium text-[#0F242C]">
+                      <td className="px-5 py-3.5 font-medium text-[#0E2440]">
                         {row.property}
                       </td>
-                      <td className="px-4 py-3 font-mono text-xs text-slate-600">
+                      <td className="px-5 py-3.5 font-mono text-xs text-[#425872]">
                         {row.unit}
                       </td>
                       {gradeFilter !== '4.10' && (
-                        <td className="px-4 py-3 text-right font-mono text-sm font-medium text-[#13343E] tabular-nums">
+                        <td className="px-5 py-3.5 text-right font-mono text-sm font-bold text-[#0A3D7A] tabular-nums">
                           {row.sg420}
                         </td>
                       )}
                       {gradeFilter !== '4.20' && (
-                        <td className="px-4 py-3 text-right font-mono text-sm font-medium text-[#18424F] tabular-nums">
+                        <td className="px-5 py-3.5 text-right font-mono text-sm font-semibold text-[#0F5BB5] tabular-nums">
                           {row.sg410}
                         </td>
                       )}
@@ -232,20 +257,20 @@ export function TechnicalSpecsSection() {
             ) : (
               <table className="w-full min-w-[680px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 bg-[#13343E] text-white">
-                    <th rowSpan={2} className="w-14 px-4 py-3 font-mono text-xs font-semibold">
+                  <tr className="border-b border-white/20 bg-[#0A3D7A] text-white">
+                    <th rowSpan={2} className="w-16 px-5 py-3.5 font-mono text-xs font-semibold">
                       No.
                     </th>
-                    <th rowSpan={2} className="px-4 py-3 text-xs font-semibold">
+                    <th rowSpan={2} className="px-5 py-3.5 text-xs font-semibold">
                       Property
                     </th>
-                    <th rowSpan={2} className="px-4 py-3 text-xs font-semibold">
+                    <th rowSpan={2} className="px-5 py-3.5 text-xs font-semibold">
                       Unit
                     </th>
                     {gradeFilter !== '4.10' && (
                       <th
                         colSpan={2}
-                        className="border-l border-white/15 px-4 py-2 text-center font-mono text-xs font-semibold"
+                        className="border-l border-white/20 px-5 py-2.5 text-center font-mono text-xs font-semibold"
                       >
                         4.20 SG Min.
                       </th>
@@ -253,66 +278,66 @@ export function TechnicalSpecsSection() {
                     {gradeFilter !== '4.20' && (
                       <th
                         colSpan={2}
-                        className="border-l border-white/15 px-4 py-2 text-center font-mono text-xs font-semibold"
+                        className="border-l border-white/20 px-5 py-2.5 text-center font-mono text-xs font-semibold"
                       >
                         4.10 SG Min.
                       </th>
                     )}
                   </tr>
-                  <tr className="border-b border-slate-200 bg-[#1B4552] text-slate-100">
+                  <tr className="border-b-[2px] border-[#D4930A] bg-[#0F5BB5] text-white">
                     {gradeFilter !== '4.10' && (
                       <>
-                        <th className="border-l border-white/15 px-4 py-2 text-right font-mono text-xs font-medium">
+                        <th className="border-l border-white/20 px-5 py-2 text-right font-mono text-xs font-medium text-[#DCEBFF]">
                           Requirement
                         </th>
-                        <th className="px-4 py-2 text-right font-mono text-xs font-semibold text-[#F4B4AC]">
-                          Results
+                        <th className="px-5 py-2 text-right font-mono text-xs font-bold text-[#FCD96B]">
+                          Typical Result
                         </th>
                       </>
                     )}
                     {gradeFilter !== '4.20' && (
                       <>
-                        <th className="border-l border-white/15 px-4 py-2 text-right font-mono text-xs font-medium">
+                        <th className="border-l border-white/20 px-5 py-2 text-right font-mono text-xs font-medium text-[#DCEBFF]">
                           Requirement
                         </th>
-                        <th className="px-4 py-2 text-right font-mono text-xs font-semibold text-[#F4B4AC]">
-                          Results
+                        <th className="px-5 py-2 text-right font-mono text-xs font-bold text-[#FCD96B]">
+                          Typical Result
                         </th>
                       </>
                     )}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200">
+                <tbody className="divide-y divide-[#E6EEF6]">
                   {POWDER_SUPPLY_RESULTS.map((row, idx) => (
                     <tr
                       key={row.no}
-                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFB]'}
+                      className={idx % 2 === 0 ? 'bg-white' : 'bg-[#F8FAFE]'}
                     >
-                      <td className="px-4 py-3.5 font-mono text-xs text-slate-500 tabular-nums">
+                      <td className="px-5 py-4 font-mono text-xs text-[#5B728E] tabular-nums">
                         {String(row.no).padStart(2, '0')}
                       </td>
-                      <td className="px-4 py-3.5 font-medium text-[#0F242C]">
+                      <td className="px-5 py-4 font-medium text-[#0E2440]">
                         {row.property}
                       </td>
-                      <td className="px-4 py-3.5 font-mono text-xs text-slate-600">
+                      <td className="px-5 py-4 font-mono text-xs text-[#425872]">
                         {row.unit}
                       </td>
                       {gradeFilter !== '4.10' && (
                         <>
-                          <td className="border-l border-slate-100 px-4 py-3.5 text-right font-mono text-sm text-slate-600 tabular-nums">
+                          <td className="border-l border-[#E6EEF6] px-5 py-4 text-right font-mono text-sm text-[#425872] tabular-nums">
                             {row.sg420Req}
                           </td>
-                          <td className="px-4 py-3.5 text-right font-mono text-sm font-semibold text-[#13343E] tabular-nums">
+                          <td className="px-5 py-4 text-right font-mono text-sm font-bold text-[#0A3D7A] tabular-nums">
                             {row.sg420Result}
                           </td>
                         </>
                       )}
                       {gradeFilter !== '4.20' && (
                         <>
-                          <td className="border-l border-slate-100 px-4 py-3.5 text-right font-mono text-sm text-slate-600 tabular-nums">
+                          <td className="border-l border-[#E6EEF6] px-5 py-4 text-right font-mono text-sm text-[#425872] tabular-nums">
                             {row.sg410Req}
                           </td>
-                          <td className="px-4 py-3.5 text-right font-mono text-sm font-semibold text-[#13343E] tabular-nums">
+                          <td className="px-5 py-4 text-right font-mono text-sm font-bold text-[#0A3D7A] tabular-nums">
                             {row.sg410Result}
                           </td>
                         </>
@@ -324,6 +349,49 @@ export function TechnicalSpecsSection() {
             )}
           </div>
         </div>
+
+        {/* Visual Compliance Margin Strip for Max-Limit Powder Parameters */}
+        {activeTab === 'powder-results' && (
+          <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 no-print">
+            {POWDER_SUPPLY_RESULTS.filter((r) => r.limitType === 'max').map((row) => {
+              const displayValue =
+                gradeFilter === '4.10' ? row.sg410Value : row.sg420Value;
+              const pctOfLimit = Math.min(
+                100,
+                Math.round((displayValue / row.limitValue) * 100)
+              );
+              return (
+                <div
+                  key={row.no}
+                  className="rounded-sm border border-[#D6E0EE] bg-white p-5"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <p className="text-xs font-medium text-[#2C4563]">
+                      {row.property}
+                    </p>
+                    <span className="font-mono text-xs text-[#5B728E] whitespace-nowrap shrink-0 tabular-nums">
+                      Max {row.limitValue}
+                    </span>
+                  </div>
+                  <div className="mt-3 flex items-baseline gap-2">
+                    <span className="font-mono text-2xl font-bold text-[#0A3D7A] tabular-nums">
+                      {gradeFilter === '4.10' ? row.sg410Result : row.sg420Result}
+                    </span>
+                    <span className="text-xs text-[#425872]">
+                      {gradeFilter === '4.10' ? '4.10 SG' : '4.20 SG'} typical ({pctOfLimit}% of limit)
+                    </span>
+                  </div>
+                  <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-[#DCEBFF]">
+                    <div
+                      className="h-full bg-gradient-to-r from-[#0A3D7A] to-[#D4930A]"
+                      style={{ width: `${pctOfLimit}%` }}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

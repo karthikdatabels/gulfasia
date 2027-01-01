@@ -1,30 +1,43 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { AboutCapabilities } from './components/AboutCapabilities';
 import { ContactSection, type QuotePrefill } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { HeroSection } from './components/HeroSection';
+import { IndustriesSection } from './components/IndustriesSection';
 import { LogisticsSection } from './components/LogisticsSection';
 import { Navbar } from './components/Navbar';
-import { ProductsSection } from './components/ProductsSection';
+import {
+  ProductsSection,
+  type CategoryFilter,
+} from './components/ProductsSection';
 import { TechnicalSpecsSection } from './components/TechnicalSpecsSection';
 
 export default function App() {
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
+  const [activeCategory, setActiveCategory] =
+    useState<CategoryFilter>('All Minerals');
 
-  const scrollToContact = () => {
-    const el = document.getElementById('contact');
+  const scrollToSection = (id: string) => {
+    const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
+  const scrollToContact = () => scrollToSection('contact');
+
+  const handleSelectSector = (category: CategoryFilter) => {
+    setActiveCategory(category);
+    scrollToSection('products');
+  };
+
   const handleSelectMineralForQuote = (mineralName: string) => {
     setQuotePrefill({
       product: mineralName,
-      grade:
-        mineralName.includes('Barite')
-          ? '4.20 SG Min.'
-          : 'Custom Buyer Specification',
+      grade: mineralName.includes('Barite')
+        ? '4.20 SG Min.'
+        : 'Custom Buyer Specification',
       quantityMt: '270',
       shippingMode: "20' HD FCL (27 MT/container)",
       nonce: Date.now(),
@@ -46,17 +59,24 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8F9] text-[#0F242C]">
-      <Navbar onRequestQuote={scrollToContact} />
-      <main>
-        <HeroSection onRequestQuote={scrollToContact} />
-        <AboutCapabilities />
-        <ProductsSection onSelectMineralForQuote={handleSelectMineralForQuote} />
-        <TechnicalSpecsSection />
-        <LogisticsSection onApplyLoadToQuote={handleApplyLoadToQuote} />
-        <ContactSection prefill={quotePrefill} />
-      </main>
-      <Footer />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-white text-[#0E2440]">
+        <Navbar onRequestQuote={scrollToContact} />
+        <main>
+          <HeroSection onRequestQuote={scrollToContact} />
+          <AboutCapabilities />
+          <IndustriesSection onSelectSector={handleSelectSector} />
+          <ProductsSection
+            activeCategory={activeCategory}
+            onCategoryChange={setActiveCategory}
+            onSelectMineralForQuote={handleSelectMineralForQuote}
+          />
+          <TechnicalSpecsSection />
+          <LogisticsSection onApplyLoadToQuote={handleApplyLoadToQuote} />
+          <ContactSection prefill={quotePrefill} />
+        </main>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }

@@ -5,15 +5,32 @@
     --font-display: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* GATE Gulf Asia Official Logo Palette — Royal Sapphire Blue & Metallic Gold */
+    --color-brand: #0a3d7a;
+    --color-brand-deep: #062b5a;
+    --color-brand-mid: #0f5bb5;
+    --color-gold: #d4930a;
+    --color-gold-bright: #f0b429;
+    --color-gold-deep: #b07600;
+    --color-ink: #0e2440;
+    --color-muted: #425872;
+    --color-surface: #f4f7fc;
+    --color-surface-blue: #ebf2fb;
+    --color-border: #d6e0ee;
   }
 
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: #0f242c;
-    background-color: #f7f8f9;
+    color: var(--color-ink);
+    background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
   }
 
   h1,
@@ -27,6 +44,11 @@
   .font-mono {
     font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
+  }
+
+  section[id],
+  div[id] {
+    scroll-margin-top: 84px;
   }
 }
 

@@ -2,6 +2,7 @@ export interface Capability {
   index: string;
   title: string;
   description: string;
+  scope: string;
 }
 
 export interface MineralProduct {
@@ -11,6 +12,7 @@ export interface MineralProduct {
   formulaOrType: string;
   summary: string;
   applications: string;
+  supplyForm: string;
 }
 
 export interface OrePowderSpecRow {
@@ -29,6 +31,29 @@ export interface PowderSupplyResultRow {
   sg420Result: string;
   sg410Req: string;
   sg410Result: string;
+  limitType: 'min' | 'max';
+  limitValue: number;
+  sg420Value: number;
+  sg410Value: number;
+}
+
+export interface IndustrySector {
+  id: string;
+  index: string;
+  title: string;
+  description: string;
+  keyProducts: string;
+  filterCategory:
+    | 'All Minerals'
+    | 'Drilling & Oilfield'
+    | 'Ceramics & Glass'
+    | 'Construction & Metallurgy';
+}
+
+export interface WorkflowStage {
+  step: string;
+  title: string;
+  detail: string;
 }
 
 export const COMPANY_INFO = {
@@ -42,6 +67,8 @@ export const COMPANY_INFO = {
   emailHref: 'mailto:ceo@gatetradeengg.com',
   website: 'www.gatetradeengg.com',
   websiteHref: 'https://www.gatetradeengg.com',
+  logoPath: '/assets/aistudio/WhatsApp_Image_2026-12-31_at_12.08.39__1__4f10a752.jpeg',
+  brandTagline: 'Energy · Resources · Technology · Ventures',
   brochurePath: '/assets/aistudio/GULFASIA_brochure_v3_f59a4a9d.pdf',
   addressLines: [
     'Alliance Humming Garden, Villa No. 92',
@@ -77,26 +104,60 @@ export const CORE_CAPABILITIES: Capability[] = [
   {
     index: '01',
     title: 'Global Mineral Sourcing',
+    scope: 'Upstream Procurement',
     description:
       'Source the best and wide range of industrial minerals directly from premium geographies.',
   },
   {
     index: '02',
     title: 'Committed Deliveries',
+    scope: 'Order Execution',
     description:
       'End-to-end execution from order confirmation through final delivery to the warehouse or client site.',
   },
   {
     index: '03',
     title: 'Factories & Pulverizing Units',
+    scope: 'Processing & Milling',
     description:
       'Operate dedicated factories and pulverizing units to facilitate crushing, processing, packing, production, and marketing of minerals.',
   },
   {
     index: '04',
     title: 'Ship Chartering & Cargo Broking',
+    scope: 'Maritime Logistics',
     description:
       'Provide ship chartering, cargo broking, and multimodal logistics services for both domestic and international movement of commodities.',
+  },
+];
+
+export const INDUSTRY_SECTORS: IndustrySector[] = [
+  {
+    id: 'oil-gas',
+    index: '01',
+    title: 'Oil, Gas & Offshore Drilling',
+    description:
+      'High-density weighting agents, viscosity modifiers, and lost-circulation minerals engineered for onshore and offshore drilling mud systems.',
+    keyProducts: 'API 13A Barite · Bentonite · Vermiculite · Oilwell Cement',
+    filterCategory: 'Drilling & Oilfield',
+  },
+  {
+    id: 'ceramics-glass',
+    index: '02',
+    title: 'Ceramics, Glass & Engineered Stone',
+    description:
+      'Low-iron silica, fluxing aluminosilicates, and bright white kaolin clays supporting tile manufacturing, sanitaryware, and container glass.',
+    keyProducts: 'Quartz · Feldspar · China Clay (Kaolin)',
+    filterCategory: 'Ceramics & Glass',
+  },
+  {
+    id: 'construction-metallurgy',
+    index: '03',
+    title: 'Construction, Steel & Refractories',
+    description:
+      'Sized carbonate rocks, bauxite ores, and export-grade cements supplying steel mills, clinker plants, coatings, and infrastructure projects.',
+    keyProducts: 'Limestone · Dolomite · Bauxite · Calcite · Cement',
+    filterCategory: 'Construction & Metallurgy',
   },
 ];
 
@@ -119,6 +180,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Montmorillonite Clay',
     summary: 'High-swelling viscosity agent for drilling fluids, foundry molding, and civil sealing.',
     applications: 'Oil & gas drilling mud, iron ore pelletizing, foundry',
+    supplyForm: 'Lumps, granules, and milled powder',
   },
   {
     id: 'calcite',
@@ -127,6 +189,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'CaCO₃',
     summary: 'High-purity calcium carbonate supplied in lump and micronized grades.',
     applications: 'Paints, plastics, polymers, construction compounds',
+    supplyForm: 'Lumps and micronized powder grades',
   },
   {
     id: 'feldspar',
@@ -135,6 +198,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Potash & Soda Feldspar',
     summary: 'Fluxing aluminosilicate mineral sourced from premier Indian deposits.',
     applications: 'Vitrified tiles, sanitaryware, container & float glass',
+    supplyForm: 'Crushed lumps, chips, and fine powder',
   },
   {
     id: 'quartz',
@@ -143,6 +207,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'SiO₂ (High Silica)',
     summary: 'Low-iron crystalline silica processed in crushed lumps, grits, and powder.',
     applications: 'Engineered stone, glass manufacturing, ferro-silicon, ceramics',
+    supplyForm: 'Crushed lumps, sized grits, and powder',
   },
   {
     id: 'china-clay',
@@ -151,6 +216,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Kaolin',
     summary: 'Bright white kaolin clay processed for controlled plasticity and firing whiteness.',
     applications: 'Porcelain, paper coating, rubber, fiberglass',
+    supplyForm: 'Lumps, noodles, and pulverized powder',
   },
   {
     id: 'limestone',
@@ -159,6 +225,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Calcium Carbonate Rock',
     summary: 'Sized industrial limestone for metallurgical fluxing and clinker production.',
     applications: 'Steel flux, cement manufacturing, flue-gas desulfurization',
+    supplyForm: 'Crushed & screened industrial sizes',
   },
   {
     id: 'dolomite',
@@ -167,6 +234,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'CaMg(CO₃)₂',
     summary: 'High-magnesia carbonate mineral for refractory and glass batch applications.',
     applications: 'Steel refractories, float glass, agricultural soil conditioning',
+    supplyForm: 'Sized lumps, chips, and milled powder',
   },
   {
     id: 'bauxite',
@@ -175,6 +243,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Aluminium Ore',
     summary: 'Calcined and raw bauxite grades tailored for alumina and refractory kilns.',
     applications: 'Alumina refining, high-alumina refractories, abrasives',
+    supplyForm: 'Raw and calcined bulk ore grades',
   },
   {
     id: 'vermiculite',
@@ -183,6 +252,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'Hydrous Phyllosilicate',
     summary: 'Exfoliated and raw micaceous mineral for thermal insulation and lost-circulation muds.',
     applications: 'Drilling lost-circulation control, fireproofing, horticulture',
+    supplyForm: 'Raw flake and exfoliated grades',
   },
   {
     id: 'cement',
@@ -191,6 +261,7 @@ export const OTHER_MINERALS: MineralProduct[] = [
     formulaOrType: 'OPC / PPC / Oilwell Grades',
     summary: 'Export-grade Portland and specialty cements supplied in big bags or bulk vessels.',
     applications: 'Infrastructure, marine construction, oilwell cementing',
+    supplyForm: '1.50 MT big bags or bulk shipments',
   },
 ];
 
@@ -283,6 +354,10 @@ export const POWDER_SUPPLY_RESULTS: PowderSupplyResultRow[] = [
     sg420Result: '4.22',
     sg410Req: '4.1',
     sg410Result: '4.12',
+    limitType: 'min',
+    limitValue: 4.2,
+    sg420Value: 4.22,
+    sg410Value: 4.12,
   },
   {
     no: 2,
@@ -292,6 +367,10 @@ export const POWDER_SUPPLY_RESULTS: PowderSupplyResultRow[] = [
     sg420Result: '71.4',
     sg410Req: '250',
     sg410Result: '71.4',
+    limitType: 'max',
+    limitValue: 250,
+    sg420Value: 71.4,
+    sg410Value: 71.4,
   },
   {
     no: 3,
@@ -301,6 +380,10 @@ export const POWDER_SUPPLY_RESULTS: PowderSupplyResultRow[] = [
     sg420Result: '2.1',
     sg410Req: '3',
     sg410Result: '2.1',
+    limitType: 'max',
+    limitValue: 3,
+    sg420Value: 2.1,
+    sg410Value: 2.1,
   },
   {
     no: 4,
@@ -310,6 +393,10 @@ export const POWDER_SUPPLY_RESULTS: PowderSupplyResultRow[] = [
     sg420Result: '22.8',
     sg410Req: '30',
     sg410Result: '24.59',
+    limitType: 'max',
+    limitValue: 30,
+    sg420Value: 22.8,
+    sg410Value: 24.59,
   },
 ];
 
@@ -323,3 +410,30 @@ export const PACKING_AND_SHIPPING = {
     "Break-bulk vessels depending on order volume and buyer's requirements",
   ],
 };
+
+export const OPERATIONS_WORKFLOW: WorkflowStage[] = [
+  {
+    step: '01',
+    title: 'Direct Sourcing & Specification Review',
+    detail:
+      'Align mineral origin, BaSO₄ purity, and target specific gravity directly with buyer requirements.',
+  },
+  {
+    step: '02',
+    title: 'Crushing, Pulverizing & Lab Verification',
+    detail:
+      'Process ore through dedicated factories and pulverizing units with strict density, moisture, and residue checks.',
+  },
+  {
+    step: '03',
+    title: 'Export Packing & Container Stuffing',
+    detail:
+      'Bag into new 1.50 MT FIBC jumbo bags or custom buyer-specified weights, loading 18 bags (27 MT) per 20\' HD FCL.',
+  },
+  {
+    step: '04',
+    title: 'Ship Chartering & Final Site Delivery',
+    detail:
+      'Coordinate cargo broking, break-bulk chartering, or multimodal freight from origin port to warehouse or project site.',
+  },
+];
