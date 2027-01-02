@@ -1,3 +1,4 @@
+// Gulfasia Trade Engineering Pvt Ltd — main application entry
 import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { AboutCapabilities } from './components/AboutCapabilities';
@@ -12,6 +13,7 @@ import {
   type CategoryFilter,
 } from './components/ProductsSection';
 import { TechnicalSpecsSection } from './components/TechnicalSpecsSection';
+import { WhatsAppFloat } from './components/WhatsAppFloat';
 
 export default function App() {
   const [quotePrefill, setQuotePrefill] = useState<QuotePrefill | null>(null);
@@ -76,6 +78,7 @@ export default function App() {
           <ContactSection prefill={quotePrefill} />
         </main>
         <Footer />
+        <WhatsAppFloat />
       </div>
     </MotionConfig>
   );

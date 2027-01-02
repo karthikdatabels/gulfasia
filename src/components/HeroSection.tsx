@@ -12,9 +12,9 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <section id="top" className="bg-white pt-[79px]">
+    <section id="top" className="bg-white pt-[59px] sm:pt-[67px] lg:pt-[73px] xl:pt-[79px]">
       {/* Royal Sapphire Blue Full-Bleed Hero Banner */}
-      <div className="relative flex min-h-[68vh] items-center overflow-hidden bg-[#0A3D7A]">
+      <div className="relative flex min-h-[60vh] items-center overflow-hidden bg-[#0A3D7A] sm:min-h-[68vh]">
         <div className="absolute inset-0">
           {!imgFailed ? (
             <img
@@ -39,7 +39,7 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
           />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-6 py-20 lg:px-10 lg:py-24">
+        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-24">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}

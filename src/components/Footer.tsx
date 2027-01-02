@@ -11,12 +11,12 @@ export function Footer() {
           {/* Corporate Identity with GATE Logo */}
           <div className="md:col-span-4">
             {!logoFailed ? (
-              <div className="inline-block rounded-sm bg-white p-2.5">
+              <div className="inline-block max-w-full rounded-sm bg-white p-2">
                 <img
                   src={COMPANY_INFO.logoPath}
                   alt="GATE Gulf Asia Trading & Engineering logo"
                   onError={() => setLogoFailed(true)}
-                  className="h-14 w-auto object-contain"
+                  className="h-auto w-[230px] max-w-full object-contain sm:w-[260px]"
                 />
               </div>
             ) : (
@@ -117,10 +117,28 @@ export function Footer() {
               </div>
               <div>
                 <a
+                  href={COMPANY_INFO.whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-semibold text-[#6EE7A0] hover:text-white transition-colors"
+                >
+                  Chat on WhatsApp →
+                </a>
+              </div>
+              <div>
+                <a
                   href={COMPANY_INFO.emailHref}
                   className="font-mono text-xs font-medium text-white hover:text-[#F5C443]"
                 >
                   {COMPANY_INFO.email}
+                </a>
+              </div>
+              <div>
+                <a
+                  href={COMPANY_INFO.supportEmailHref}
+                  className="font-mono text-xs text-[#DCEBFF] hover:text-[#F5C443]"
+                >
+                  {COMPANY_INFO.supportEmail}
                 </a>
               </div>
               <div>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Layers, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Layers, MessageCircle, X } from 'lucide-react';
 import bariteOreImg from '../assets/images/barite_ore_macro_1798681961217.jpg';
 import baritePowderImg from '../assets/images/barite_powder_lab_1798681960689.jpg';
 import {
@@ -8,6 +8,7 @@ import {
   OTHER_MINERALS,
   type MineralProduct,
 } from '../data/brochureData';
+import { buildWhatsAppUrl } from './WhatsAppFloat';
 
 export type CategoryFilter =
   | 'All Minerals'
@@ -404,7 +405,7 @@ export function ProductsSection({
                   </div>
                 </dl>
 
-                <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
+                <div className="flex flex-wrap items-center justify-end gap-2.5 pt-1">
                   <button
                     type="button"
                     onClick={() => setSelectedMineral(null)}
@@ -412,6 +413,17 @@ export function ProductsSection({
                   >
                     Close
                   </button>
+                  <a
+                    href={buildWhatsAppUrl(
+                      `Hello Gulfasia Trade Engineering, I would like to inquire about ${selectedMineral.name} (${selectedMineral.formulaOrType}). Please share specifications and FOB/CIF pricing.`
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[42px] items-center gap-1.5 rounded-sm bg-[#1E8E4B] px-4 py-2 text-xs font-bold text-white hover:bg-[#17723B]"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
                   <button
                     type="button"
                     onClick={() => {
@@ -421,7 +433,7 @@ export function ProductsSection({
                     }}
                     className="inline-flex min-h-[42px] items-center gap-2 rounded-sm bg-[#F0B429] px-5 py-2 text-xs font-bold text-[#062B5A] hover:bg-[#DDA015] cursor-pointer"
                   >
-                    <span>Request Quote for {selectedMineral.name}</span>
+                    <span>Request Quote</span>
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>

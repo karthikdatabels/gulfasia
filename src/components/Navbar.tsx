@@ -41,20 +41,20 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
     <header
       className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-200 no-print ${
         scrolled || mobileOpen
-          ? 'border-[#D6E0EE] bg-white shadow-xs'
+          ? 'border-[#D6E0EE] bg-white shadow-sm'
           : 'border-[#D6E0EE] bg-white'
       }`}
     >
-      {/* Subtle royal blue & gold top brand accent line */}
+      {/* Royal blue & gold brand accent line */}
       <div
         aria-hidden="true"
         className="h-[3px] w-full bg-gradient-to-r from-[#0A3D7A] via-[#0F5BB5] to-[#D4930A]"
       />
 
-      <div className="mx-auto flex h-[76px] max-w-[1360px] items-center justify-between gap-8 px-6 lg:px-10">
+      <div className="mx-auto flex h-[56px] max-w-[1360px] items-center justify-between gap-3 px-4 sm:h-[64px] sm:gap-6 sm:px-6 lg:h-[70px] lg:gap-8 lg:px-10 xl:h-[76px]">
         <a
           href="#top"
-          className="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4930A]"
+          className="flex min-w-0 items-center shrink focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D4930A]"
           aria-label={COMPANY_INFO.displayName}
         >
           {!logoFailed ? (
@@ -62,7 +62,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
               src={COMPANY_INFO.logoPath}
               alt="GATE Gulf Asia Trading & Engineering logo"
               onError={() => setLogoFailed(true)}
-              className="h-12 w-auto object-contain sm:h-14"
+              className="h-auto w-[215px] max-w-[calc(100vw-88px)] object-contain object-left sm:w-[260px] lg:w-[280px] xl:w-[310px]"
             />
           ) : (
             <span className="font-display text-lg font-bold tracking-tight text-[#0A3D7A] whitespace-nowrap">
@@ -73,7 +73,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-8 text-[14px] font-semibold"
+          className="hidden lg:flex items-center gap-6 xl:gap-8 text-[14px] font-semibold shrink-0"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -86,7 +86,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
           <button
             type="button"
             onClick={handleQuoteClick}
@@ -100,7 +100,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#CBD7E6] text-[#0A3D7A] hover:bg-[#EBF2FB] lg:hidden cursor-pointer focus-visible:outline-2 focus-visible:outline-[#D4930A]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#CBD7E6] text-[#0A3D7A] hover:bg-[#EBF2FB] lg:hidden cursor-pointer shrink-0 focus-visible:outline-2 focus-visible:outline-[#D4930A]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -108,7 +108,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
       </div>
 
       {mobileOpen && (
-        <div className="border-t border-[#D6E0EE] bg-white px-6 py-5 lg:hidden">
+        <div className="border-t border-[#D6E0EE] bg-white px-5 py-5 lg:hidden">
           <nav aria-label="Mobile Navigation" className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
@@ -123,7 +123,7 @@ export function Navbar({ onRequestQuote }: NavbarProps) {
             <button
               type="button"
               onClick={handleQuoteClick}
-              className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-sm bg-[#F0B429] px-4 py-2.5 text-sm font-bold text-[#062B5A] hover:bg-[#DDA015] cursor-pointer"
+              className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-sm bg-[#F0B429] px-4 py-2.5 text-sm font-bold text-[#062B5A] hover:bg-[#DDA015] cursor-pointer sm:hidden"
             >
               Request Quote
             </button>

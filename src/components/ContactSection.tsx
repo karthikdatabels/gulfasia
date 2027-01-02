@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { CheckCircle2, Download, Globe, Mail, MapPin, Phone } from 'lucide-react';
+import { CheckCircle2, Download, Globe, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { COMPANY_INFO, OTHER_MINERALS } from '../data/brochureData';
+import { buildWhatsAppUrl } from './WhatsAppFloat';
 
 export interface QuotePrefill {
   product: string;
@@ -98,13 +99,35 @@ export function ContactSection({ prefill }: ContactSectionProps) {
                 <div className="flex items-start gap-4">
                   <Phone className="mt-0.5 h-5 w-5 shrink-0 text-[#F5C443]" aria-hidden="true" />
                   <div>
-                    <div className="text-xs text-[#C8DDF2]">Direct Export Line</div>
-                    <a
-                      href={COMPANY_INFO.phoneHref}
-                      className="mt-0.5 inline-block font-mono text-lg font-semibold text-white hover:text-[#F5C443] tabular-nums"
-                    >
-                      {COMPANY_INFO.phone}
-                    </a>
+                    <div className="text-xs text-[#C8DDF2]">Direct Export Line / WhatsApp</div>
+                    <div className="mt-0.5 font-mono text-lg font-semibold text-white tabular-nums">
+                      <a
+                        href={COMPANY_INFO.phoneHref}
+                        className="hover:text-[#F5C443]"
+                      >
+                        {COMPANY_INFO.phone}
+                      </a>
+                    </div>
+                    <div className="mt-2.5 flex flex-col items-start gap-2">
+                      <a
+                        href={COMPANY_INFO.phoneHref}
+                        className="inline-flex min-w-[172px] items-center justify-center gap-1.5 rounded-sm bg-[#F0B429] px-3.5 py-2 text-xs font-bold text-[#062B5A] transition-colors hover:bg-[#DDA015]"
+                      >
+                        <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Call Now</span>
+                      </a>
+                      <a
+                        href={buildWhatsAppUrl(
+                          'Hello Gulfasia Trade Engineering, I would like to inquire about mineral exports.'
+                        )}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-w-[172px] items-center justify-center gap-1.5 rounded-sm bg-[#1E8E4B] px-3.5 py-2 text-xs font-bold text-white transition-colors hover:bg-[#17723B]"
+                      >
+                        <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Chat on WhatsApp</span>
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -112,12 +135,20 @@ export function ContactSection({ prefill }: ContactSectionProps) {
                   <Mail className="mt-0.5 h-5 w-5 shrink-0 text-[#F5C443]" aria-hidden="true" />
                   <div>
                     <div className="text-xs text-[#C8DDF2]">Corporate Email</div>
-                    <a
-                      href={COMPANY_INFO.emailHref}
-                      className="mt-0.5 inline-block font-mono text-sm font-medium text-white hover:text-[#F5C443]"
-                    >
-                      {COMPANY_INFO.email}
-                    </a>
+                    <div className="mt-0.5 flex flex-col gap-1">
+                      <a
+                        href={COMPANY_INFO.emailHref}
+                        className="inline-block font-mono text-sm font-medium text-white hover:text-[#F5C443]"
+                      >
+                        {COMPANY_INFO.email}
+                      </a>
+                      <a
+                        href={COMPANY_INFO.supportEmailHref}
+                        className="inline-block font-mono text-sm font-normal text-[#DCEBFF] hover:text-[#F5C443]"
+                      >
+                        {COMPANY_INFO.supportEmail}
+                      </a>
+                    </div>
                   </div>
                 </div>
 
@@ -208,6 +239,19 @@ export function ContactSection({ prefill }: ContactSectionProps) {
                     .
                   </p>
                   <div className="mt-7 flex flex-wrap items-center gap-3">
+                    <a
+                      href={buildWhatsAppUrl(
+                        `Hello Gulfasia Trade Engineering,\n\nTrade Inquiry Reference: ${submittedRef}\nCompany: ${companyName}\nContact: ${contactName}\nEmail: ${email}\nPhone: ${phone}\nProduct: ${product}\nGrade: ${grade}\nQuantity: ${quantityMt} MT\nShipping Mode: ${shippingMode}${
+                          destinationNotes.trim() ? `\nNotes: ${destinationNotes.trim()}` : ''
+                        }`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-sm bg-[#1E8E4B] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#17723B]"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Send via WhatsApp</span>
+                    </a>
                     <a
                       href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
                         `Trade Inquiry (${submittedRef}): ${quantityMt} MT ${product}`
